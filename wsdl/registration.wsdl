@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--Defintions-->
+<definitions name="RegistrationService"
+    targetNamespace="http://172.0.0.1/registration"
+    xmlns:tns="http://172.0.0.1/registration"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    >
+
+    <!--data types-->
+    <types>
+        <xsd:schema targetNamespace="http://127.0.0.1/registration" elementFormDefault="qualified">
+            <xsd:element name="RegistrationRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="fname" type="xsd:string"/>
+                        <xsd:element name="lname" type="xsd:string"/>
+                        <xsd:element name="email" type="xsd:string"/>
+                        <xsd:element name="occupation" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="RegistrationResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Message" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+
+    <!--Messages-->
+    <message name="RegistrationRequest">
+        <part name="parameters" element="tns:RegistrationRequest"/>
+    </message>
+    <message name="RegistrationResponse">
+        <part name="parameters" element="tns:RegistrationResponse"/>
+    </message>
+
+    <!--Porttype-->
+    <portType name="RegistrationPortType">
+        <operation name="Registration">
+            <input message="tns:RegistrationRequest"/>
+            <output message="tns:RegistrationResponse"/>
+        </operation>
+    </portType>
+
+    <!--Binding-->
+    <binding name="RegistrationBinding" type="tns:RegistrationPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="Registration">
+            <soap:operation soapAction="Registration"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <!--Service-->
+    <service name="RegistrationService">
+        <port name="RegistrationPort" binding="tns:RegistrationBinding">
+            <soap:address location="http://127.0.0.1/registration"/>
+        </port>
+    </service>
+</definitions>
+
+
+
